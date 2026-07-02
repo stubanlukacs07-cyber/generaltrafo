@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <title>STUBÁN GENERÁL TRAFO ZRT. — Transzformátor-diagnosztika, javítás és gyártás</title>
+  <meta name="description" content="Közép- és nagyfeszültségű transzformátorok teljes körű karbantartása, javítása, gyártása és kereskedelme. Több mint 30 év tapasztalat — 120 kV / 50.000 kVA-ig." />
+  <meta name="author" content="Stubán Generál Trafo Zrt." />
+  <meta property="og:title" content="STUBÁN GENERÁL TRAFO ZRT." />
+  <meta property="og:description" content="Közép- és nagyfeszültségű transzformátorok karbantartása, javítása, gyártása és kereskedelme." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS  (megegyeznek az eredeti weboldal színeivel)
+       ============================================================ */
+    :root{
+      --primary: 207 90% 54%;
+      --primary-600: 207 90% 47%;
+      --primary-foreground: 0 0% 100%;
+      --background: 210 25% 96%;
+      --foreground: 215 25% 12%;
+      --card: 0 0% 100%;
+      --muted: 210 16% 94%;
+      --muted-foreground: 215 12% 45%;
+      --border: 210 18% 87%;
+      --secondary: 210 18% 93%;
+      --accent: 38 85% 52%;
+      --ring: 207 90% 54%;
+
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(16,24,40,.05);
+      --shadow: 0 4px 20px -6px rgba(16,24,40,.12), 0 2px 6px -2px rgba(16,24,40,.06);
+      --shadow-lg: 0 24px 60px -20px rgba(16,24,40,.28);
+      --container: 1200px;
+      --header-h: 88px;
+
+      --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-display: "Inter", system-ui, sans-serif;
+    }
+
+    /* ============================================================ RESET */
+    *,*::before,*::after{box-sizing:border-box;}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+    body{
+      margin:0;
+      font-family:var(--font-body);
+      background:hsl(var(--background));
+      color:hsl(var(--foreground));
+      line-height:1.65;
+      font-size:16px;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    img{max-width:100%;display:block;}
+    a{color:inherit;text-decoration:none;}
+    button{font-family:inherit;cursor:pointer;border:none;background:none;}
+    ul{margin:0;padding:0;list-style:none;}
+    h1,h2,h3,h4{font-family:var(--font-display);line-height:1.12;margin:0;letter-spacing:-.02em;color:hsl(var(--foreground));}
+    p{margin:0;}
+    :focus-visible{outline:3px solid hsl(var(--primary)/.5);outline-offset:2px;border-radius:6px;}
+
+    /* ============================================================ LAYOUT */
+    .container{width:100%;max-width:var(--container);margin:0 auto;padding:0 24px;}
+    .section{padding:96px 0;}
+    .section--tight{padding:72px 0;}
+    .section-head{text-align:center;max-width:720px;margin:0 auto 56px;}
+    .eyebrow{
+      display:inline-flex;align-items:center;gap:12px;
+      font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+      color:hsl(var(--primary));margin-bottom:18px;
+    }
+    .eyebrow::before{content:"";width:32px;height:2px;background:hsl(var(--primary));border-radius:2px;}
+    .section-head .eyebrow{justify-content:center;}
+    h2.section-title{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;}
+    .section-sub{color:hsl(var(--muted-foreground));font-size:1.06rem;margin-top:16px;}
+
+    /* ============================================================ BUTTONS */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      font-weight:600;font-size:.98rem;padding:13px 24px;border-radius:999px;
+      transition:transform .15s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      white-space:nowrap;
+    }
+    .btn svg{width:18px;height:18px;flex:none;}
+    .btn-primary{background:hsl(var(--primary));color:hsl(var(--primary-foreground));box-shadow:0 8px 22px -8px hsl(var(--primary)/.6);}
+    .btn-primary:hover{background:hsl(var(--primary-600));transform:translateY(-2px);}
+    .btn-outline{border:1.6px solid hsl(var(--border));color:hsl(var(--foreground));background:hsl(var(--card));}
+    .btn-outline:hover{border-color:hsl(var(--primary));color:hsl(var(--primary));transform:translateY(-2px);}
+    .btn-ghost{display:inline-flex;align-items:center;gap:9px;color:hsl(var(--primary));font-weight:600;cursor:pointer;}
+    .btn-ghost:hover{gap:13px;}
+    /* Biztonsági alap: minden ikon-SVG legyen ésszerű méretű, ha nincs rá külön szabály (ez javítja az óriásra nőtt nyilakat) */
+    svg{width:18px;height:18px;}
+    .btn-ghost svg,.card-cta svg{width:18px;height:18px;flex:none;}
+
+    /* ============================================================ HEADER / NAV */
+    .site-header{position:sticky;top:0;z-index:50;background:hsl(var(--background)/.85);backdrop-filter:blur(14px);border-bottom:1px solid hsl(var(--border)/.6);}
+    .nav{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:20px;}
+    .brand{display:flex;align-items:center;gap:12px;flex:none;}
+    .brand .logo-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;}
+    .brand .logo-img{width:48px;height:48px;object-fit:contain;}
+    .brand .brand-text{display:flex;flex-direction:column;line-height:1.05;}
+    .brand .brand-text b{font-size:.95rem;font-weight:800;letter-spacing:.02em;}
+    .brand .brand-text span{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:hsl(var(--muted-foreground));}
+
+    .nav-pill{display:flex;align-items:center;gap:2px;background:hsl(var(--card));border:1px solid hsl(var(--border));padding:6px;border-radius:999px;box-shadow:var(--shadow-sm);}
+    .nav-pill a{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;font-weight:500;color:hsl(var(--muted-foreground));padding:9px 16px;border-radius:999px;transition:all .18s ease;}
+    .nav-pill a svg{width:16px;height:16px;}
+    .nav-pill a:hover{color:hsl(var(--foreground));}
+    .nav-pill a.active{background:hsl(var(--primary)/.12);color:hsl(var(--primary));font-weight:600;}
+
+    .nav-right{display:flex;align-items:center;gap:12px;flex:none;}
+    .call-btn{display:inline-flex;align-items:center;gap:8px;background:hsl(var(--primary)/.1);color:hsl(var(--primary));font-weight:600;padding:11px 18px;border-radius:999px;font-size:.92rem;transition:all .18s ease;}
+    .call-btn svg{width:16px;height:16px;}
+    .call-btn:hover{background:hsl(var(--primary));color:#fff;}
+
+    /* language dropdown */
+    .lang{position:relative;}
+    .lang-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:.86rem;font-weight:600;color:hsl(var(--foreground));}
+    .lang-btn .code{color:hsl(var(--primary));font-weight:800;}
+    .lang-btn svg{width:14px;height:14px;color:hsl(var(--muted-foreground));transition:transform .2s;}
+    .lang.open .lang-btn svg{transform:rotate(180deg);}
+    .lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:all .18s ease;}
+    .lang.open .lang-menu{opacity:1;visibility:visible;transform:translateY(0);}
+    .lang-menu button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;font-size:.9rem;font-weight:500;color:hsl(var(--foreground));text-align:left;}
+    .lang-menu button:hover{background:hsl(var(--muted));}
+    .lang-menu button.sel{background:hsl(var(--primary)/.1);color:hsl(var(--primary));font-weight:600;}
+    .lang-menu .code{font-weight:800;width:26px;color:hsl(var(--primary));}
+
+    .hamburger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid hsl(var(--border));background:hsl(var(--card));place-items:center;}
+    .hamburger svg{width:22px;height:22px;}
+
+    /* ============================================================ HERO */
+    .hero{position:relative;padding:64px 0 40px;overflow:hidden;}
+    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;}
+    .hero-copy .eyebrow{margin-bottom:22px;}
+    .hero h1{font-size:clamp(2.3rem,5vw,3.7rem);font-weight:800;line-height:1.06;}
+    .hero .lead{margin-top:22px;font-size:1.12rem;color:hsl(var(--muted-foreground));max-width:540px;}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+    .hero-stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap;}
+    .hero-stats .stat b{display:block;font-size:1.9rem;font-weight:800;color:hsl(var(--foreground));font-family:var(--font-display);}
+    .hero-stats .stat span{font-size:.86rem;color:hsl(var(--muted-foreground));font-weight:500;}
+    .hero-visual{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:5/4;background:linear-gradient(135deg,#0d1420,#1a2740);}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;}
+    .hero-visual .badge{position:absolute;left:18px;bottom:18px;background:rgba(13,20,32,.7);backdrop-filter:blur(6px);color:#fff;padding:9px 15px;border-radius:999px;font-size:.8rem;font-weight:600;display:flex;gap:8px;align-items:center;}
+    .hero-visual .badge svg{width:15px;height:15px;color:hsl(var(--primary));}
+
+    /* ============================================================ SERVICES CARDS (symmetric grid) */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .card{
+      background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);
+      padding:32px 30px;display:flex;flex-direction:column;gap:14px;
+      transition:transform .2s ease, box-shadow .25s ease, border-color .2s ease;
+    }
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:hsl(var(--primary)/.4);}
+    .card .icon{width:52px;height:52px;border-radius:14px;background:hsl(var(--primary)/.1);display:grid;place-items:center;margin-bottom:6px;}
+    .card .icon svg{width:26px;height:26px;color:hsl(var(--primary));}
+    .card h3{font-size:1.22rem;font-weight:700;}
+    .card p{color:hsl(var(--muted-foreground));font-size:.97rem;flex:1;}
+    .card .tag{font-size:.76rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:hsl(var(--primary));}
+    .card .card-cta{margin-top:6px;}
+
+    .center-cta{text-align:center;margin-top:52px;}
+
+    /* ============================================================ PARTNERS */
+    .partners{background:hsl(var(--card));border-top:1px solid hsl(var(--border));border-bottom:1px solid hsl(var(--border));overflow:hidden;}
+    .marquee-wrap{overflow:hidden;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+    .marquee{display:flex;align-items:center;width:max-content;animation:scroll 38s linear infinite;}
+    .marquee-wrap:hover .marquee{animation-play-state:paused;}
+    .logo-slot{width:150px;flex:none;display:flex;align-items:center;justify-content:center;}
+    .marquee img{max-height:40px;max-width:118px;width:auto;object-fit:contain;filter:grayscale(1);opacity:.6;transition:filter .25s, opacity .25s;}
+    .logo-slot:hover img{filter:grayscale(0);opacity:1;}
+    @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+    /* ============================================================ CERTIFICATES */
+    .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1000px;margin:0 auto;}
+    .cert{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm);transition:transform .2s, box-shadow .2s;}
+    .cert:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+    .cert img{width:100%;border-radius:8px;aspect-ratio:1/1.35;object-fit:cover;object-position:top;background:hsl(var(--muted));}
+    .cert .cert-name{margin-top:14px;text-align:center;font-weight:600;font-size:.95rem;}
+    .cert .cert-sub{text-align:center;font-size:.82rem;color:hsl(var(--muted-foreground));}
+    .cert-imgbtn{display:block;width:100%;position:relative;cursor:zoom-in;border-radius:8px;overflow:hidden;background:none;padding:0;border:none;}
+    .cert-imgbtn .cert-zoom{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:hsl(var(--primary));color:#fff;display:grid;place-items:center;opacity:0;transform:scale(.8);transition:.2s;box-shadow:var(--shadow);}
+    .cert-imgbtn .cert-zoom svg{width:17px;height:17px;}
+    .cert-imgbtn:hover .cert-zoom{opacity:1;transform:scale(1);}
+    .cert-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;}
+    .cert-dl{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;color:hsl(var(--primary));padding:7px 13px;border-radius:8px;border:1px solid hsl(var(--border));cursor:pointer;transition:.18s;background:hsl(var(--card));}
+    .cert-dl:hover{background:hsl(var(--primary)/.08);border-color:hsl(var(--primary)/.4);}
+    .cert-dl svg{width:15px;height:15px;flex:none;}
+    /* Lightbox (nagyítható tanúsítványok) */
+    .lightbox{position:fixed;inset:0;z-index:200;background:rgba(10,18,28,.86);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:32px;}
+    .lightbox.open{display:flex;}
+    .lightbox-inner{max-width:min(920px,92vw);max-height:90vh;display:flex;flex-direction:column;gap:14px;}
+    .lightbox img{max-width:100%;max-height:76vh;object-fit:contain;border-radius:10px;background:#fff;box-shadow:0 30px 80px -20px rgba(0,0,0,.6);}
+    .lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;flex-wrap:wrap;}
+    .lightbox-bar .lb-title{font-weight:600;font-size:.98rem;}
+    .lightbox-bar .lb-actions{display:flex;gap:10px;}
+    .lb-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.9rem;cursor:pointer;}
+    .lb-btn svg{width:16px;height:16px;flex:none;}
+    .lb-download{background:hsl(var(--primary));color:#fff;}
+    .lb-download:hover{background:hsl(var(--primary-600));}
+    .lb-close{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);}
+    .lb-close:hover{background:rgba(255,255,255,.26);}
+
+    /* ============================================================ ABOUT + TIMELINE */
+    .about-intro{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+    .about-intro p{color:hsl(var(--muted-foreground));font-size:1.05rem;margin-bottom:16px;}
+    .about-intro .lead-p{color:hsl(var(--foreground));font-size:1.18rem;font-weight:500;line-height:1.5;}
+    .timeline{max-width:820px;margin:0 auto;position:relative;padding-left:0;}
+    .tl-item{display:grid;grid-template-columns:64px 1fr;gap:22px;padding-bottom:36px;position:relative;}
+    .tl-item:not(:last-child)::before{content:"";position:absolute;left:31px;top:56px;bottom:0;width:2px;background:hsl(var(--border));}
+    .tl-num{width:64px;height:64px;border-radius:16px;background:hsl(var(--primary)/.1);color:hsl(var(--primary));display:grid;place-items:center;font-weight:800;font-size:1.25rem;font-family:var(--font-display);}
+    .tl-body h4{font-size:1.15rem;font-weight:700;margin-bottom:8px;}
+    .tl-body p{color:hsl(var(--muted-foreground));font-size:.97rem;}
+
+    /* ============================================================ 3D VIEWER */
+    .viewer{max-width:960px;margin:0 auto;}
+    .viewer-stage{position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(120% 120% at 50% 20%, #182234 0%, #0b1018 70%);box-shadow:var(--shadow-lg);aspect-ratio:16/10;cursor:grab;}
+    .viewer-stage:active{cursor:grabbing;}
+    .viewer-stage canvas{display:block;width:100%;height:100%;}
+    .viewer-badge{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;color:#dbe4f0;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.06);backdrop-filter:blur(6px);padding:8px 14px;border-radius:999px;}
+    .viewer-badge svg{width:16px;height:16px;color:hsl(var(--primary));}
+    .viewer-hint{text-align:center;color:hsl(var(--muted-foreground));font-size:.9rem;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;}
+    .viewer-hint svg{width:16px;height:16px;}
+    .viewer-loading{position:absolute;inset:0;display:grid;place-items:center;color:#8ea3c0;font-size:.9rem;font-weight:500;}
+
+    /* ============================================================ SALES / CATALOG (Lanzo-stílus) */
+    .sales-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start;}
+    .cat-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+    .cat-tab{padding:11px 20px;border-radius:999px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-weight:600;font-size:.92rem;color:hsl(var(--muted-foreground));transition:all .18s;}
+    .cat-tab:hover{border-color:hsl(var(--primary)/.5);color:hsl(var(--foreground));}
+    .cat-tab.active{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary));}
+
+    .filters{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:24px;position:sticky;top:calc(var(--header-h) + 16px);}
+    .filters h4{font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+    .filter-group{padding:18px 0;border-top:1px solid hsl(var(--border));}
+    .filter-group:first-of-type{border-top:none;}
+    .filter-group .fg-title{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--muted-foreground));margin-bottom:12px;}
+    .chk{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:.93rem;color:hsl(var(--foreground));cursor:pointer;}
+    .chk input{width:17px;height:17px;accent-color:hsl(var(--primary));cursor:pointer;}
+    .search-box{display:flex;align-items:center;gap:10px;background:hsl(var(--muted));border:1px solid hsl(var(--border));border-radius:10px;padding:10px 14px;margin-bottom:18px;}
+    .search-box svg{width:18px;height:18px;color:hsl(var(--muted-foreground));flex:none;}
+    .search-box input{border:none;background:none;outline:none;width:100%;font-size:.95rem;color:hsl(var(--foreground));}
+    .filter-reset{margin-top:16px;width:100%;text-align:center;font-size:.86rem;color:hsl(var(--primary));font-weight:600;padding:8px;border-radius:8px;}
+    .filter-reset:hover{background:hsl(var(--primary)/.08);}
+
+    .table-wrap{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);}
+    .catalog-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    .cat-note{padding:18px 24px;border-bottom:1px solid hsl(var(--border));color:hsl(var(--muted-foreground));font-size:.95rem;}
+    .cat-note b{color:hsl(var(--foreground));font-weight:600;}
+    table.catalog{width:100%;border-collapse:collapse;font-size:.92rem;}
+    table.catalog thead th{background:hsl(var(--muted));text-align:left;padding:14px 16px;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:hsl(var(--muted-foreground));white-space:nowrap;}
+    table.catalog tbody td{padding:15px 16px;border-top:1px solid hsl(var(--border));vertical-align:middle;}
+    table.catalog tbody tr:hover{background:hsl(var(--primary)/.03);}
+    table.catalog td.kva{font-weight:700;color:hsl(var(--foreground));font-size:1rem;}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:600;}
+    .pill.stock-in{background:hsl(142 60% 45%/.14);color:hsl(142 60% 32%);}
+    .pill.stock-order{background:hsl(38 90% 50%/.16);color:hsl(30 80% 40%);}
+    .pill.cond-new{background:hsl(var(--primary)/.12);color:hsl(var(--primary));}
+    .pill.cond-used{background:hsl(215 15% 55%/.16);color:hsl(215 15% 40%);}
+    .ds-link{display:inline-flex;align-items:center;gap:6px;color:hsl(var(--primary));font-weight:600;font-size:.88rem;}
+    .ds-link svg{width:15px;height:15px;}
+    .row-quote{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:600;color:hsl(var(--primary));white-space:nowrap;cursor:pointer;}
+    .row-quote svg{width:14px;height:14px;flex:none;}
+    .row-quote:hover{gap:9px;}
+    .empty-row{padding:48px 24px;text-align:center;color:hsl(var(--muted-foreground));}
+
+    /* ============================================================ CAREER */
+    .jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1000px;margin:0 auto;}
+    .job{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,box-shadow .2s,border-color .2s;}
+    .job:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:hsl(var(--primary)/.4);}
+    .job .icon{width:48px;height:48px;border-radius:12px;background:hsl(var(--primary)/.1);display:grid;place-items:center;}
+    .job .icon svg{width:24px;height:24px;color:hsl(var(--primary));}
+    .job h3{font-size:1.15rem;font-weight:700;}
+    .job p{color:hsl(var(--muted-foreground));font-size:.95rem;flex:1;}
+
+    /* ============================================================ CONTACT */
+    .contact-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:start;}
+    .contact-people{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px;}
+    .person{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:14px;padding:20px;}
+    .person .role{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:hsl(var(--primary));}
+    .person .pname{font-weight:700;font-size:1.02rem;margin:4px 0 10px;}
+    .person a,.person .line{display:flex;align-items:center;gap:9px;font-size:.9rem;color:hsl(var(--muted-foreground));padding:3px 0;}
+    .person a:hover{color:hsl(var(--primary));}
+    .person svg{width:15px;height:15px;flex:none;color:hsl(var(--primary));}
+    .contact-head-card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:26px;}
+    .contact-head-card .line-lg{display:flex;align-items:flex-start;gap:14px;padding:12px 0;}
+    .contact-head-card .line-lg svg{width:22px;height:22px;color:hsl(var(--primary));flex:none;margin-top:2px;}
+    .contact-head-card .line-lg b{display:block;font-weight:600;}
+    .contact-head-card .line-lg span{color:hsl(var(--muted-foreground));font-size:.92rem;}
+
+    .form-card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);}
+    .form-card h3{font-size:1.35rem;font-weight:700;margin-bottom:6px;}
+    .form-card .form-sub{color:hsl(var(--muted-foreground));font-size:.95rem;margin-bottom:22px;}
+    .field{margin-bottom:16px;}
+    .field label{display:block;font-size:.86rem;font-weight:600;margin-bottom:7px;}
+    .field input,.field textarea,.field select{width:100%;padding:12px 14px;border:1px solid hsl(var(--border));border-radius:10px;font-size:.96rem;font-family:inherit;background:hsl(var(--background));color:hsl(var(--foreground));transition:border-color .18s, box-shadow .18s;}
+    .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:hsl(var(--primary));box-shadow:0 0 0 3px hsl(var(--primary)/.15);}
+    .field textarea{resize:vertical;min-height:120px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+    .form-note{font-size:.82rem;color:hsl(var(--muted-foreground));margin-top:14px;}
+
+    /* ============================================================ FOOTER */
+    .site-footer{background:#0d1420;color:#c3cbd8;padding:64px 0 30px;margin-top:40px;}
+    .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:44px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.09);}
+    .footer-brand .fb-top{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+    .footer-brand .logo-mark{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);display:grid;place-items:center;}
+    .footer-brand .logo-mark svg{width:28px;height:28px;color:hsl(var(--primary));}
+    .footer-brand b{color:#fff;font-size:1rem;font-weight:800;font-family:var(--font-display);}
+    .footer-brand p{color:#8b97a8;font-size:.92rem;max-width:340px;}
+    .footer-col h5{color:#fff;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;font-weight:700;}
+    .footer-col a,.footer-col .fl{display:flex;align-items:center;gap:9px;color:#9aa6b6;font-size:.93rem;padding:6px 0;transition:color .18s;}
+    .footer-col a:hover{color:#fff;}
+    .footer-col svg{width:15px;height:15px;flex:none;color:hsl(var(--primary));}
+    .footer-bottom{padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.86rem;color:#7f8b9c;}
+
+    /* ============================================================ PAGE HEADER (subpages) */
+    .page-hero{background:linear-gradient(180deg,hsl(var(--card)),hsl(var(--background)));border-bottom:1px solid hsl(var(--border));padding:56px 0 48px;text-align:center;}
+    .page-hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;}
+    .page-hero p{color:hsl(var(--muted-foreground));font-size:1.08rem;margin-top:14px;max-width:640px;margin-left:auto;margin-right:auto;}
+
+    .fade-in{animation:fade .5s ease both;}
+    @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+
+    /* ============================================================ RESPONSIVE */
+    @media (max-width:1080px){
+      .nav-pill{display:none;}
+      .hamburger{display:grid;}
+      .hero-grid{grid-template-columns:1fr;gap:36px;}
+      .hero-visual{max-width:560px;}
+      .about-intro,.contact-layout{grid-template-columns:1fr;gap:30px;}
+      .sales-layout{grid-template-columns:1fr;}
+      .filters{position:static;}
+    }
+    @media (max-width:820px){
+      .cards,.certs,.jobs,.ell-cards{grid-template-columns:repeat(2,1fr);}
+      .contact-people{grid-template-columns:1fr 1fr;}
+      .section{padding:72px 0;}
+    }
+    @media (max-width:600px){
+      .container{padding:0 18px;}
+      :root{--header-h:74px;}
+      .cards,.certs,.jobs,.ell-cards,.contact-people,.form-row{grid-template-columns:1fr;}
+      .filter-label,.vc-label{width:100%;}
+      .hero{padding:40px 0 20px;}
+      .hero-stats{gap:24px;}
+      .hero-stats .stat b{font-size:1.5rem;}
+      .brand .brand-text b{font-size:.82rem;}
+      .call-btn span{display:none;}
+      .table-wrap{overflow-x:auto;}
+      table.catalog{min-width:640px;}
+      .footer-grid{grid-template-columns:1fr;gap:32px;}
+      .section-head{margin-bottom:40px;}
+      .cat-tab{font-size:.85rem;padding:9px 15px;}
+    }
+
+    /* mobile menu */
+    .mobile-menu{position:fixed;inset:0;z-index:60;background:hsl(var(--background));transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;padding:24px;overflow-y:auto;}
+    .mobile-menu.open{transform:translateX(0);}
+    .mm-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;}
+    .mm-close{width:46px;height:46px;border-radius:12px;border:1px solid hsl(var(--border));display:grid;place-items:center;}
+    .mm-close svg{width:22px;height:22px;}
+    .mobile-menu nav a{display:flex;align-items:center;gap:14px;padding:16px 8px;font-size:1.2rem;font-weight:600;border-bottom:1px solid hsl(var(--border));color:hsl(var(--foreground));}
+    .mobile-menu nav a svg{width:22px;height:22px;color:hsl(var(--primary));}
+    .mobile-menu nav a.active{color:hsl(var(--primary));}
+    .mm-langs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;}
+    .mm-langs button{padding:10px 16px;border-radius:10px;border:1px solid hsl(var(--border));font-weight:600;font-size:.9rem;}
+    .mm-langs button.sel{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary));}
+    .mm-call{margin-top:26px;}
+
+    @media (prefers-reduced-motion:reduce){
+      *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;}
+      /* a dekoratív logó-szalag maradjon folyamatos (különben a "reduce motion" beállításnál beragadna) */
+      .marquee{animation-duration:38s!important;animation-iteration-count:infinite!important;}
+    }
+
+    /* ============================================================ ÚJ KOMPONENSEK */
+    /* Bal-igazított szakaszcím (katalógus) */
+    .section-head-left{margin-bottom:26px;}
+    .section-head-left .eyebrow{justify-content:flex-start;}
+    .section-head-left .section-title{font-size:clamp(1.5rem,3vw,2.1rem);}
+    .section-alt{background:hsl(var(--card));border-top:1px solid hsl(var(--border));}
+
+    /* Szolgáltatás-kártya trafó-fotóval */
+    .card--photo{padding:0;overflow:hidden;display:flex;flex-direction:column;}
+    .card-photo{position:relative;aspect-ratio:16/10;background:#0e1622;overflow:hidden;}
+    .card-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease;}
+    .card--photo:hover .card-photo img{transform:scale(1.05);}
+    .card-icon{position:absolute;left:14px;top:14px;width:40px;height:40px;border-radius:10px;background:hsl(var(--primary)/.92);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow-sm);}
+    .card-icon svg{width:20px;height:20px;}
+    .card-body{padding:22px 24px 24px;display:flex;flex-direction:column;gap:9px;flex:1;}
+
+    /* Vízszintes szűrő-sáv (értékesítés) */
+    .filter-bar{display:flex;flex-direction:column;gap:14px;margin-bottom:26px;}
+    .filter-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+    .filter-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--muted-foreground));width:84px;flex:none;}
+    .fpills{display:flex;gap:8px;flex-wrap:wrap;}
+    .fpill{padding:8px 16px;border-radius:999px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:.88rem;font-weight:600;color:hsl(var(--muted-foreground));cursor:pointer;transition:all .15s;}
+    .fpill:hover{border-color:hsl(var(--primary)/.5);color:hsl(var(--foreground));}
+    .fpill.active{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary));box-shadow:0 6px 16px -8px hsl(var(--primary)/.7);}
+
+    /* Katalógus-tábla apró kiegészítők */
+    .ds-empty{display:inline-flex;align-items:center;gap:6px;color:hsl(var(--muted-foreground));}
+    .ds-empty svg{width:15px;height:15px;opacity:.55;}
+    td.col-quote{text-align:right;}
+    td.col-quote .row-quote{justify-content:flex-end;}
+
+    /* HFE / FANOE ellenállás-kártyák */
+    .ell-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+    .ell-card{background:hsl(var(--card));border:1px solid hsl(var(--border));border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:18px;transition:transform .2s,box-shadow .2s;}
+    .ell-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+    .ell-head{display:flex;align-items:center;gap:14px;}
+    .ell-icon{width:46px;height:46px;border-radius:12px;background:hsl(var(--primary)/.1);display:grid;place-items:center;flex:none;}
+    .ell-icon svg{width:24px;height:24px;color:hsl(var(--primary));}
+    .ell-name{font-weight:700;font-size:1.08rem;}
+    .ell-sub{font-size:.85rem;color:hsl(var(--muted-foreground));margin-top:2px;}
+    .ell-specs{display:flex;flex-direction:column;border-top:1px solid hsl(var(--border));}
+    .ell-specs>div{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid hsl(var(--border));}
+    .ell-specs span{color:hsl(var(--muted-foreground));font-size:.92rem;}
+    .ell-specs b{font-weight:700;font-size:.98rem;}
+    .ell-cta{width:100%;margin-top:2px;}
+
+    /* Footer logó */
+    .footer-logo{width:40px;height:40px;object-fit:contain;flex:none;}
+
+    /* 3D vezérlők */
+    .viewer-controls{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;}
+    .vc-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+    .vc-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:hsl(var(--muted-foreground));width:56px;flex:none;}
+    .vc-pills{display:flex;gap:8px;flex-wrap:wrap;}
+    .vc-btn{padding:8px 15px;border-radius:999px;border:1px solid hsl(var(--border));background:hsl(var(--card));font-size:.86rem;font-weight:600;color:hsl(var(--muted-foreground));cursor:pointer;transition:all .15s;}
+    .vc-btn:hover{border-color:hsl(var(--primary)/.5);color:hsl(var(--foreground));}
+    .vc-btn.active{background:hsl(var(--primary));color:#fff;border-color:hsl(var(--primary));}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#/" aria-label="Stubán Generál Trafo Zrt. — Főoldal">
+        <span class="logo-mark" aria-hidden="true">
+          <img class="logo-img" src="./assets/logo.png" alt="Stubán Generál Trafo Zrt. logó">
+        </span>
+        <span class="brand-text"><b>STUBÁN GENERÁL TRAFO</b><span>Zrt.</span></span>
+      </a>
+
+      <nav class="nav-pill" id="navPill" aria-label="Fő navigáció"></nav>
+
+      <div class="nav-right">
+        <a class="call-btn" href="tel:+3696527640"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i="call">Hívás</span></a>
+
+        <div class="lang" id="langWrap">
+          <button class="lang-btn" id="langBtn" aria-haspopup="true" aria-expanded="false">
+            <span class="code" id="langCode">HU</span><span id="langLabel">Magyar</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="menu"></div>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Menü megnyitása">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mm-top">
+      <span class="brand-text"><b>STUBÁN GENERÁL TRAFO Zrt.</b></span>
+      <button class="mm-close" id="mmClose" aria-label="Menü bezárása"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <nav id="mobileNav" aria-label="Mobil navigáció"></nav>
+    <div class="mm-langs" id="mmLangs"></div>
+    <a class="btn btn-primary mm-call" href="tel:+3696527640"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-i="call">Hívás</span></a>
+  </div>
+
+  <main id="app"></main>
+  <footer class="site-footer" id="footer"></footer>
+
+  <!-- Lightbox: tanúsítványok nagyítása + letöltése -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Tanúsítvány megtekintése">
+    <div class="lightbox-inner">
+      <img id="lbImg" src="" alt="">
+      <div class="lightbox-bar">
+        <span class="lb-title" id="lbTitle"></span>
+        <div class="lb-actions">
+          <a class="lb-btn lb-download" id="lbDownload" href="" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span id="lbDownloadLabel">Letöltés</span></a>
+          <button class="lb-btn lb-close" id="lbClose" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span id="lbCloseLabel">Bezárás</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js a 3D modellhez (helyben, nem CDN-ről) -->
+  <script src="./assets/three.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
